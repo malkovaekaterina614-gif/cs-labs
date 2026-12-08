@@ -38,16 +38,11 @@ def simulate_step(height, speed, fuel, power, gravity, thrust_step):
 
 # Функция определяет, закончился ли полет и с каким результатом
 def get_status(height, speed, safe_speed=2):
-    # Если высота больше нуля — модуль всё еще летит
-    if height > 0:
+    if height > 0: # модуль всё еще летит
         return "В полете"
-
-    # Если высота 0 и скорость не превышает безопасную (2) — это мягкая посадка
-    if height == 0 and speed <= safe_speed:
+    if height == 0 and speed <= safe_speed: #мягкая посадка
         return "Посадка успешна"
-
-    # Если высота 0, но скорость слишком большая — это крушение
-    if height == 0 and speed > safe_speed:
+    if height == 0 and speed > safe_speed: #крушение
         return "Авария"
 
 
@@ -61,7 +56,7 @@ def main():
     fuel = 10
     gravity = 3
     thrust_step = 4
-    # Выводим самое стартовое состояние модуля на экран
+    #состояние модуля на экран
     print(format_state(height, speed, fuel))
 
     # Бесконечный цикл игры, пока модуль не приземлится или пользователь не выйдет
@@ -76,7 +71,7 @@ def main():
             break
 
         power = int(command)
-        # Проверяем, хватает ли топлива на этот шаг
+        # хватка топлива на этот шаг
         if can_burn(power, fuel) == False:
             print("Недостаточно топлива")
             continue
@@ -88,7 +83,5 @@ def main():
         if status != "В полете":
             print(status)
             break
-
-# Точка входа: запускает функцию main(), если файл запущен напрямую
 if __name__ == "__main__":
     main()
