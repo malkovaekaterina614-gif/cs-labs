@@ -29,8 +29,7 @@ def analyze(levels, threshold):
             high = x
 
         # Энергия текущей секунды
-        q = 10 ** (x / 10) # переводим децибелы
-        # в относительный квадрат давления q
+        q = 10 ** (x / 10) # переводим децибелы в энергию
         total_q += q # + energy этой секунды к общей energy
 
         # Проверка порога громкости
@@ -55,14 +54,12 @@ def analyze(levels, threshold):
             cur_len = 0
             cur_q = 0.0
 
-    total_leq = 10 * math.log10(total_q / len(levels))#вычисляем эквивалентный
-    # уровень всей записи по формуле
+    total_leq = 10 * math.log10(total_q / len(levels))#усредняем её и переводим обратно через десятичный логарифм
 
     if count == 0:# нет громкого
         best_leq = None
     else:
-        best_leq = 10 * math.log10(best_q / best_len)# то же самое, что
-        #и другое ток лучшего фрагмента
+        best_leq = 10 * math.log10(best_q / best_len)# лучшего фрагмента
 
     return low, high, total_leq, count, first, last, best_start, best_end, best_leq
 
