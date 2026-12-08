@@ -2,8 +2,8 @@ import math
 
 
 def analyze(levels, threshold):
-    low = levels[0] # стандрат мин
-    high = levels[0] # стандрат макс
+    low = levels[0]
+    high = levels[0]
     total_q = 0.0 # summ energy
 
     count = 0 # count громких секунд
